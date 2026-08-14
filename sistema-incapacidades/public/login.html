@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - Sistema</title>
+    <style>
+        :root { --primary: #ff9800; --secondary: #ffc107; --bg: #fffbf2; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fce4be; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .modal { width: 350px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-top: 8px solid var(--primary); }
+        h2 { color: #333; text-align: center; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: 600; font-size: 0.9em; color: #555; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        button { background-color: var(--primary); color: white; padding: 12px; border: none; width: 100%; margin-top: 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #e68900; }
+        .error { color: #dc2626; font-size: 0.85em; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="modal">
+        <h2>Acceso Administrador</h2>
+        <form action="/login" method="POST">
+            <label>Usuario:</label>
+            <input type="text" name="usuario" required>
+            
+            <label>Contraseña:</label>
+            <input type="password" name="contrasena" required>
+
+            <button type="submit">INGRESAR</button>
+        </form>
+    </div>
+</body>
+</html>

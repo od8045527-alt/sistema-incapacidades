@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Incapacidad</title>
+    <style>
+        :root { --primary: #ff9800; --secondary: #ffc107; --bg: #fffbf2; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fce4be; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .modal { width: 400px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-top: 8px solid var(--primary); }
+        h2 { color: #333; text-align: center; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: 600; font-size: 0.9em; color: #555; }
+        input, select, textarea { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        button { background-color: var(--primary); color: white; padding: 12px; border: none; width: 100%; margin-top: 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #e68900; }
+        .footer-link { text-align: center; margin-top: 20px; }
+        .footer-link a { color: #666; text-decoration: none; font-size: 0.85em; font-weight: bold; }
+        .footer-link a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="modal">
+        <h2>Registrar Incapacidad</h2>
+        <form action="/guardar-incapacidad" method="POST" enctype="multipart/form-data">
+            <label>Empleado:</label>
+            <input type="text" name="empleado" required>
+            
+            <label>Motivo:</label>
+            <select name="motivo">
+                <option value="Enfermedad general">Enfermedad general</option>
+                <option value="Accidente de trabajo">Accidente de trabajo</option>
+                <option value="Maternidad">Maternidad</option>
+            </select>
+
+            <label>Inicio:</label>
+            <input type="date" name="fechaInicio" required>
+            
+            <label>Fin:</label>
+            <input type="date" name="fechaFin" required>
+
+            <label>PDF Incapacidad:</label>
+            <input type="file" name="archivoPdf" accept="application/pdf" required>
+
+            <button type="submit">GUARDAR REGISTRO</button>
+        </form>
+        <div class="footer-link">
+            <a href="/">← Regresar al inicio</a>
+        </div>
+    </div>
+</body>
+</html>
