@@ -10,9 +10,14 @@ const Incapacidad = require('./models/Incapacidad');
 
 const app = express();
 
-// Configuración de Credenciales de Twilio (Sandbox / Pruebas)
+// Asegurar que la carpeta uploads exista
+if (!fs.existsSync('uploads')) {
+    fs.mkdirSync('uploads');
+}
+
+// Configuración de Credenciales de Twilio
 const accountSid = 'AC5648e5fafbe03547d3eedc11d4725e1'; 
-const authToken = '89d08b05d217ee40f6fb24b0e778c65f';   // El Token de autenticación en vivo (de la izquierda)
+const authToken = '89d08b05d217ee40f6fb24b0e778c65f';   
 const client = twilio(accountSid, authToken);
 
 // Configuración de Multer para archivos PDF
@@ -47,11 +52,11 @@ function verificarAdmin(req, res, next) {
     res.redirect('/');
 }
 
-// Login de Administradores
+// Login de Administradores (Corregido con comillas en SaraL)
 app.post('/login', (req, res) => {
     const { usuario, contrasena } = req.body;
     const adminsValidos = [
-        { user: SaraL, pass: 'clave123' },
+        { user: 'SaraL', pass: 'clave123' },
         { user: 'AngelD', pass: 'clave456' }
     ];
 
@@ -85,10 +90,10 @@ app.post('/guardar-incapacidad', upload.single('archivoPdf'), async (req, res) =
         // Enviar notificación automática por WhatsApp
         try {
           await client.messages.create({
-    body: `Nueva incapacidad registrada por: ${req.body.empleado}. Motivo: ${req.body.motivo}.`,
-    from: 'whatsapp:+14155238886',
-    to: 'whatsapp:+5212222099376'
-});
+            body: `Nueva incapacidad registrada por: ${req.body.empleado}. Motivo: ${req.body.motivo}.`,
+            from: 'whatsapp:+14155238886',
+            to: 'whatsapp:+5212222099376'
+          });
             console.log('📲 Notificación de WhatsApp enviada con éxito.');
         } catch (errorNotif) {
             console.error('Error al enviar la notificación de WhatsApp:', errorNotif);
@@ -101,7 +106,7 @@ app.post('/guardar-incapacidad', upload.single('archivoPdf'), async (req, res) =
     }
 });
 
-// Panel de Administración (Con Buscador, Filtros de Estatus y Exportación a CSV)
+// Panel de Administración
 app.get('/listar-incapacidades', verificarAdmin, async (req, res) => {
     try {
         const busqueda = req.query.busqueda || '';
@@ -205,7 +210,6 @@ app.get('/listar-incapacidades', verificarAdmin, async (req, res) => {
     }
 });
 
-// Ruta para cambiar el estatus de la incapacidad
 app.post('/actualizar-estado/:id', verificarAdmin, async (req, res) => {
     try {
         await Incapacidad.findByIdAndUpdate(req.params.id, { estado: req.body.estado });
@@ -215,7 +219,6 @@ app.post('/actualizar-estado/:id', verificarAdmin, async (req, res) => {
     }
 });
 
-// Ruta para mostrar formulario de edición
 app.get('/editar/:id', verificarAdmin, async (req, res) => {
     try {
         const incapacidad = await Incapacidad.findById(req.params.id);
@@ -269,7 +272,6 @@ app.get('/editar/:id', verificarAdmin, async (req, res) => {
     }
 });
 
-// Ruta para procesar la actualización del registro
 app.post('/actualizar/:id', verificarAdmin, async (req, res) => {
     try {
         const { empleado, motivo, fechaInicio, fechaFin, comentarios } = req.body;
@@ -286,7 +288,6 @@ app.post('/actualizar/:id', verificarAdmin, async (req, res) => {
     }
 });
 
-// Ruta para exportar registros a CSV (Excel)
 app.get('/exportar-csv', verificarAdmin, async (req, res) => {
     try {
         const lista = await Incapacidad.find().sort({ createdAt: -1 });
@@ -306,7 +307,6 @@ app.get('/exportar-csv', verificarAdmin, async (req, res) => {
     }
 });
 
-// Ruta para eliminar registro y su archivo PDF asociado
 app.get('/eliminar/:id', verificarAdmin, async (req, res) => {
     try {
         const incapacidad = await Incapacidad.findById(req.params.id);
@@ -321,4 +321,6 @@ app.get('/eliminar/:id', verificarAdmin, async (req, res) => {
     }
 });
 
-app.listen(3000, () => console.log('Servidor en http://localhost:3000'));
+// Configuración de puerto compatible con la nube (Render)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servidor en puerto ${PORT}`));
